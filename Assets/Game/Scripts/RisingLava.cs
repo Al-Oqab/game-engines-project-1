@@ -15,7 +15,7 @@ public class RisingLava : MonoBehaviour
     [SerializeField] float acceleration = 0.03f;
     [SerializeField] float maxSpeed = 4f;
     [Tooltip("How far the top of the lava may be below the player.")]
-    [SerializeField] float maxDistanceBelowPlayer = 12f;
+    [SerializeField] float maxDistanceBelowPlayer = 4.5f;
 
     BoxCollider2D lavaCollider;
     float speed;

@@ -19,6 +19,9 @@ Shader "Custom/Lava"
 
         Pass
         {
+            // Like other sprites, don't write depth, so effects at the same depth (particles) still draw on top.
+            ZWrite Off
+
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
