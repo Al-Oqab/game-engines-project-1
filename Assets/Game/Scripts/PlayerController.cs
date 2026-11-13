@@ -8,9 +8,9 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] GameManager gameManager;
     [SerializeField] Rigidbody2D rb;
     [SerializeField] Transform groundedRaycastStartPoint;
+    [SerializeField] AudioSource jumpSound;
 
     [Header("Player Stats")]
     [SerializeField] float jumpForceSide = 8f;
@@ -35,7 +35,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (gameManager.IsGameOver) return;
+        if (GameManager.Instance.IsGameOver || PauseMenu.IsPaused) return;
 
         // We check against wallStickVelocityTolerance, as right after a jump the wall is still be within raycast range for a
         // few frames, however we dont want the player to be grounded right after jumping.
@@ -64,15 +64,20 @@ public class PlayerController : MonoBehaviour
         if ( !clingingLeft && Input.GetMouseButtonDown(0) && jumpsRemaining > 0)
         {
             // Left jump: kick up and to the left, off a wall on the right.
-            rb.linearVelocity = new Vector2(-jumpForceSide, jumpForceUp);
-            jumpsRemaining--;
+            Jump(-jumpForceSide);
         }
         else if (!clingingRight && Input.GetMouseButtonDown(1) && jumpsRemaining > 0)
         {
             // Right jump: kick up and to the right, off a wall on the left.
-            rb.linearVelocity = new Vector2(jumpForceSide, jumpForceUp);
-            jumpsRemaining--;
+            Jump(jumpForceSide);
         }
+    }
+
+    void Jump(float sideForce)
+    {
+        rb.linearVelocity = new Vector2(sideForce, jumpForceUp);
+        jumpsRemaining--;
+        if (jumpSound != null) jumpSound.Play();
     }
 
     bool IsGrounded(Vector3 direction)
@@ -89,14 +94,16 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Called by KillZone (a trigger collider) when the player falls into it.
+    // Called by KillZone and RisingLava (trigger colliders) when the player touches them.
     public void Die()
     {
+        if (GameManager.Instance.IsGameOver) return;
+
         rb.gravityScale = defaultGravityScale;
         // add a small rotation force to show loss of control
         rb.freezeRotation = false;
         rb.AddTorque(25f);
-        gameManager.OnPlayerCollidedWithObstacle();
+        GameManager.Instance.OnPlayerDied();
     }
 
     // Displays the grounded raycasts for debug purposes

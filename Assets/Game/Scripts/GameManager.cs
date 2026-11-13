@@ -1,42 +1,76 @@
-using System.Collections;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Tracks whether the game is playing or over, increases score over time,
-// and restarts the level a short delay after the player collides.
+// Singleton that tracks whether the game is playing or over, scores the player
+// by the highest point reached, saves the highscore on the device and restarts
+// the level a short delay after the player dies.
 public class GameManager : MonoBehaviour
 {
+    public const string HighscoreKey = "Highscore";
+
+    public static GameManager Instance { get; private set; }
+
     enum GameState { Playing, GameOver }
 
-    [SerializeField] float scorePerSecond = 1f;
+    [SerializeField] Transform player;
     [SerializeField] float restartDelay = 2f;
 
     GameState gameState;
+    float startHeight;
     float score;
 
     public bool IsGameOver => gameState == GameState.GameOver;
+    public int Score => Mathf.FloorToInt(score);
+    public int Highscore => PlayerPrefs.GetInt(HighscoreKey, 0);
+
+    // Other scripts (effects, audio) subscribe to this to react to the player's death.
+    public event Action OnGameOver;
+
+    void Awake()
+    {
+        // Only one GameManager may exist; a second one destroys itself.
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
 
     void Start()
     {
-        score = 0f;
         gameState = GameState.Playing;
+        startHeight = player.position.y;
+        score = 0f;
     }
 
     void Update()
     {
         if (gameState != GameState.Playing) return;
 
-        // Score is not saved anywhere yet, hisghscores don't exist yet -> TODO
-        score += scorePerSecond * Time.deltaTime;
+        // The score is the highest point the player has climbed to, so falling back down never loses points.
+        score = Mathf.Max(score, player.position.y - startHeight);
     }
 
-    public void OnPlayerCollidedWithObstacle()
+    public void OnPlayerDied()
     {
         if (gameState == GameState.GameOver) return;
 
         gameState = GameState.GameOver;
-        Debug.Log($"Game Over. Score: {score:F0}"); // F0 formats the output string by ignoring the remainders after the comma (4.35 -> 4)
 
+        if (Score > Highscore)
+        {
+            PlayerPrefs.SetInt(HighscoreKey, Score);
+            PlayerPrefs.Save();
+        }
+
+        OnGameOver?.Invoke();
         Invoke(nameof(Restart), restartDelay);
     }
 
