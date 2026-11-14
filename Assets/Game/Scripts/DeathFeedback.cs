@@ -3,12 +3,15 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 // Plays the death effects when the game ends: a particle burst at the player,
-// a death sound, and a red vignette post processing effect that fades in.
+// a death sound, a camera shake, and a red vignette post processing effect that fades in.
 public class DeathFeedback : MonoBehaviour
 {
     [SerializeField] Transform player;
     [SerializeField] ParticleSystem deathParticles;
     [SerializeField] AudioSource deathSound;
+    [SerializeField] CameraFollow cameraFollow;
+    [SerializeField] float shakeDuration = 0.4f;
+    [SerializeField] float shakeStrength = 0.3f;
     [Tooltip("A Volume with a red Vignette. Its weight fades from 0 to 1 on death.")]
     [SerializeField] Volume deathVolume;
     [SerializeField] float fadeDuration = 0.5f;
@@ -29,6 +32,7 @@ public class DeathFeedback : MonoBehaviour
         deathParticles.transform.position = player.position;
         deathParticles.Play();
         if (deathSound != null) deathSound.Play();
+        cameraFollow.Shake(shakeDuration, shakeStrength);
         StartCoroutine(FadeInVignette());
     }
 

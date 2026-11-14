@@ -201,6 +201,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Obstacle (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 6551457385174454361, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 388646419ef508b4b93d0d738fb7adfc, type: 3}
+    - target: {fileID: 6551457385174454361, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6551457385174454361, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8333005868349145268, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.7
@@ -343,6 +355,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Obstacle
       objectReference: {fileID: 0}
+    - target: {fileID: 6551457385174454361, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 388646419ef508b4b93d0d738fb7adfc, type: 3}
+    - target: {fileID: 6551457385174454361, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6551457385174454361, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8333005868349145268, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.90999997
@@ -416,6 +440,18 @@ PrefabInstance:
     - target: {fileID: 3968066595217077052, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
       propertyPath: m_Name
       value: Obstacle (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6551457385174454361, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 388646419ef508b4b93d0d738fb7adfc, type: 3}
+    - target: {fileID: 6551457385174454361, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6551457385174454361, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
+      propertyPath: m_Color.g
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8333005868349145268, guid: f5e5b9beedd851245b3a5f41718b9252, type: 3}
       propertyPath: m_LocalScale.x

@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Singleton that tracks whether the game is playing or over, scores the player
-// by the highest point reached, saves the highscore on the device and restarts
-// the level a short delay after the player dies.
+// by the highest point reached plus collected coins, saves the highscore on the
+// device and restarts the level a short delay after the player dies.
 public class GameManager : MonoBehaviour
 {
     public const string HighscoreKey = "Highscore";
@@ -18,14 +18,23 @@ public class GameManager : MonoBehaviour
 
     GameState gameState;
     float startHeight;
-    float score;
+    float heightScore;
+    int coinScore;
 
     public bool IsGameOver => gameState == GameState.GameOver;
-    public int Score => Mathf.FloorToInt(score);
+    public int Score => Mathf.FloorToInt(heightScore) + coinScore;
     public int Highscore => PlayerPrefs.GetInt(HighscoreKey, 0);
 
     // Other scripts (effects, audio) subscribe to this to react to the player's death.
     public event Action OnGameOver;
+
+    // The project uses "Enter Play Mode Options" without domain reload, so static fields keep
+    // their value between Play sessions in the editor. This resets them before each session.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        Instance = null;
+    }
 
     void Awake()
     {
@@ -47,15 +56,23 @@ public class GameManager : MonoBehaviour
     {
         gameState = GameState.Playing;
         startHeight = player.position.y;
-        score = 0f;
+        heightScore = 0f;
+        coinScore = 0;
     }
 
     void Update()
     {
         if (gameState != GameState.Playing) return;
 
-        // The score is the highest point the player has climbed to, so falling back down never loses points.
-        score = Mathf.Max(score, player.position.y - startHeight);
+        // The height score is the highest point the player has climbed to, so falling back down never loses points.
+        heightScore = Mathf.Max(heightScore, player.position.y - startHeight);
+    }
+
+    // Called by Coin when the player collects it.
+    public void AddCoinPoints(int points)
+    {
+        if (gameState != GameState.Playing) return;
+        coinScore += points;
     }
 
     public void OnPlayerDied()

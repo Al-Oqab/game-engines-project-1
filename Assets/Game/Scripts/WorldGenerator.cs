@@ -25,6 +25,14 @@ public class WorldGenerator : MonoBehaviour
     [Tooltip("Width of the kill zone that trails below the lowest loaded chunk.")]
     [SerializeField] float killZoneWidth = 50f;
 
+    [Header("Coins")]
+    [SerializeField] GameObject coinPrefab;
+    [SerializeField] int coinsPerChunk = 2;
+    [Tooltip("Coins are placed between -x and +x, inside the walls.")]
+    [SerializeField] float coinAreaHalfWidth = 3f;
+    [Tooltip("Coins are not placed closer than this to walls or obstacles.")]
+    [SerializeField] float coinFreeRadius = 0.7f;
+
     float nextSpawnY;
     Transform killZone;
     readonly List<GameObject> spawnedChunks = new List<GameObject>();
@@ -71,8 +79,34 @@ public class WorldGenerator : MonoBehaviour
         // Parent all chunks to this object, to keep the hierarchy clean.
         chunk.transform.SetParent(transform);
         spawnedChunks.Add(chunk);
+        SpawnCoins(chunk.transform);
 
         nextSpawnY += chunkHeight;
+    }
+
+    // Place coins at random free spots in the chunk. They are children of the chunk,
+    // so they are destroyed together with it.
+    void SpawnCoins(Transform chunk)
+    {
+        // Make sure the physics engine knows about the chunk's new colliders before checking for free space.
+        Physics2D.SyncTransforms();
+
+        for (int i = 0; i < coinsPerChunk; i++)
+        {
+            // Try a few random spots and use the first one that doesn't overlap a wall or obstacle.
+            for (int attempt = 0; attempt < 10; attempt++)
+            {
+                Vector2 position = new Vector2(
+                    Random.Range(-coinAreaHalfWidth, coinAreaHalfWidth),
+                    chunk.position.y + Random.Range(-chunkHeight / 2f, chunkHeight / 2f));
+
+                if (Physics2D.OverlapCircle(position, coinFreeRadius) == null)
+                {
+                    Instantiate(coinPrefab, position, Quaternion.identity, chunk);
+                    break;
+                }
+            }
+        }
     }
 
     // Despawn chunks if their distance to the player is > despawn distance.

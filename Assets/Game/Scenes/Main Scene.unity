@@ -342,6 +342,9 @@ MonoBehaviour:
   player: {fileID: 847670968}
   deathParticles: {fileID: 948536413}
   deathSound: {fileID: 356620031}
+  cameraFollow: {fileID: 2010694856}
+  shakeDuration: 0.4
+  shakeStrength: 0.3
   deathVolume: {fileID: 526950548}
   fadeDuration: 0.5
 --- !u!82 &356620031
@@ -805,8 +808,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 987526a0691f70b42b47cf867c1b5e9f, type: 3}
-  m_Color: {r: 0.57656103, g: 0.764151, b: 0.28475437, a: 1}
+  m_Sprite: {fileID: 21300000, guid: b695d5301ccafa54b9f770aca3658601, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -4479,6 +4482,10 @@ MonoBehaviour:
   - {fileID: 2063337869}
   firstChunkOffset: 12
   killZoneWidth: 50
+  coinPrefab: {fileID: 2292336531835730530, guid: 90e82b6439187a34fb074a71a5dd1510, type: 3}
+  coinsPerChunk: 2
+  coinAreaHalfWidth: 3
+  coinFreeRadius: 0.7
 --- !u!4 &2086854036
 Transform:
   m_ObjectHideFlags: 0

@@ -10,6 +10,13 @@ public class PauseMenu : MonoBehaviour
 
     public static bool IsPaused { get; private set; }
 
+    // Static fields survive between Play sessions in the editor (no domain reload), so reset it.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        IsPaused = false;
+    }
+
     void Start()
     {
         SetPaused(false);

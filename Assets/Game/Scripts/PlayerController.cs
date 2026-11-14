@@ -83,7 +83,8 @@ public class PlayerController : MonoBehaviour
     bool IsGrounded(Vector3 direction)
     {
         RaycastHit2D hit = Physics2D.Raycast(groundedRaycastStartPoint.position, direction, groundCheckDistance, groundedCheckLayerMask);
-        return hit && hit.collider.GetComponent<Obstacle>() == null;
+        // Triggers (coins, lava) and obstacles are not walls you can cling to.
+        return hit && !hit.collider.isTrigger && hit.collider.GetComponent<Obstacle>() == null;
     }
 
     void OnCollisionEnter2D(Collision2D collision)
