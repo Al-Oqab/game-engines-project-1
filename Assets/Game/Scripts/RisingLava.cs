@@ -10,9 +10,9 @@ public class RisingLava : MonoBehaviour
     [SerializeField] Transform player;
 
     [Header("Difficulty")]
-    [SerializeField] float startSpeed = 0.5f;
+    [SerializeField] float startSpeed = 0.4f;
     [Tooltip("Speed gained per second.")]
-    [SerializeField] float acceleration = 0.03f;
+    [SerializeField] float acceleration = 0.025f;
     [SerializeField] float maxSpeed = 4f;
     [Tooltip("How far the top of the lava may be below the player.")]
     [SerializeField] float maxDistanceBelowPlayer = 4.5f;
